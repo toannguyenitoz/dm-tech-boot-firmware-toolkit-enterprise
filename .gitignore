@@ -1,0 +1,15 @@
+# Logs and generated files
+logs/*.log
+reports/*.html
+reports/*.txt
+reports/*.zip
+reports/diagnostic-*/
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/

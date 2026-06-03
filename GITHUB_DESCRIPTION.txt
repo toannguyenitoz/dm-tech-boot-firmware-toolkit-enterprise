@@ -1,0 +1,1 @@
+A Windows IT Support Level 2+ PowerShell toolkit for BIOS/UEFI, TPM, Secure Boot, BitLocker, Windows 11 readiness, storage, network diagnostics, event logs and support reporting. v2.2 fixes menu input reliability after returning from commands.

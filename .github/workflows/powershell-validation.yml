@@ -1,0 +1,38 @@
+name: PowerShell Validation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-powershell:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate PowerShell syntax
+        shell: pwsh
+        run: |
+          $errorsFound = $false
+          $files = Get-ChildItem -Path scripts -Filter *.ps1 -Recurse
+
+          foreach ($file in $files) {
+            Write-Host "Checking $($file.FullName)"
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+
+            if ($errors.Count -gt 0) {
+              $errorsFound = $true
+              Write-Host "Syntax errors found in $($file.Name)" -ForegroundColor Red
+              $errors | Format-List
+            }
+          }
+
+          if ($errorsFound) {
+            throw "PowerShell syntax validation failed."
+          }
